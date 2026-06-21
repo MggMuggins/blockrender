@@ -1,15 +1,37 @@
 <render-details>
     <h3>Render Type</h3>
-    <select id="render-mode">
+    <select id="render-mode" onchange={ on_change_details }>
         <option value="block">Block</option>
+        <option value="json">Json</option>
     </select>
-    <render-details-block class="block-options"></render-details-block>
+    <render-details-block id="block-details"></render-details-block>
+    <render-details-json id="json-details" style="display: none"></render-details-json>
     
     <script>
         import * as riot from "riot";
         import RenderDetailsBlock from "./render-details-block.riot";
+        import RenderDetailsJson from "./render-details-json.riot";
         
         riot.register("render-details-block", RenderDetailsBlock);
-        riot.mount("render-details-block");
+        riot.register("render-details-json", RenderDetailsJson);
+        riot.mount("render-details-block, render-details-json");
+        
+        export default {
+            on_change_details(evnt) {
+                let block_details = document.getElementById("block-details");
+                let json_details = document.getElementById("json-details");
+                
+                switch (evnt.target.value) {
+                    case "block":
+                        block_details.style.display = "block";
+                        json_details.style.display = "none";
+                        break;
+                    case "json":
+                        block_details.style.display = "none";
+                        json_details.style.display = "block";
+                        break;
+                }
+            }
+        }
     </script>
 </render-details>

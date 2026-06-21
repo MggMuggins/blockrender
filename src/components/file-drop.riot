@@ -21,6 +21,9 @@
     </style>
     
     <script>
+        import * as riot from 'riot'
+        import FileItem from './file-item.riot'
+        
         export default {
             dragenter(evnt) {
                 evnt.target.style.transform = "scale(1.02)";
@@ -28,6 +31,7 @@
             
             dragexit(evnt) {
                 evnt.target.style.transform = "";
+                console.debug("dragexit called");
             },
             
             dragover(evnt) {
@@ -37,6 +41,15 @@
             drop(evnt) {
                 evnt.preventDefault();
                 this.dragexit(evnt);
+                /*
+                let make_file_item = riot.component(FileItem);
+                make_file_item(this, {
+                    file: evnt.dataTransfer.files[0],
+                    remove: function(_evnt) {
+                        this.innerHTML = props.maintext + '<br/><span style="font-size: 16px;">' + props.smalltext + '</span>'
+                    }
+                });*/
+                
                 this.props.on_drop(evnt, this.props.id);
             }
         }
